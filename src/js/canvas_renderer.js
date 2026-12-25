@@ -403,8 +403,9 @@ function renderPlayer(targetPlayer, fontsize) {
 	var cx = ((x - camx) - tool.offset[0]) * (zoom / 16) | 0;
 	var cy = ((y - camy) - tool.offset[1]) * (zoom / 16) | 0;
 
+	var scale = window.devicePixelRatio || 1;
 	if(cx < -toolwidth || cy < -toolheight
-	|| cx > cnvs.width || cy > cnvs.height) {
+	|| cx > cnvs.width / scale || cy > cnvs.height / scale) {
 		return true;
 	}
 
