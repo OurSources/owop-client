@@ -1,7 +1,7 @@
 'use strict';
 import { EVENTS as e } from './conf.js';
 import { eventSys } from './global.js';
-import { mkHTML, loadScript, setCookie } from './util/misc.js';
+import { mkHTML, loadScript, setCookie, storageEnabled } from './util/misc.js';
 import { windowSys, GUIWindow, UtilDialog } from './windowsys.js';
 import { misc } from './main.js';
 
@@ -50,7 +50,7 @@ function requestVerification() {
 }
 
 export function loadAndRequestCaptcha() {
-	if ('owopcaptcha' in localStorage) {
+	if (storageEnabled() && 'owopcaptcha' in localStorage) {
 		setTimeout(() => {
 			eventSys.emit(e.misc.captchaToken, 'LETMEINPLZ' + localStorage.owopcaptcha);
 		}, 0);

@@ -137,6 +137,7 @@ playerListWindow.container.updateDisplay = function () {
 	}
 }
 function fixPlayerListPos() {
+	if (!elements.paletteBg || !elements.topRightDisplays || !playerListWindow.container.parentElement) return;
 	playerListWindow.move(window.innerWidth - elements.paletteBg.getBoundingClientRect().width - playerListWindow.container.parentElement.offsetWidth - 16, elements.topRightDisplays.getBoundingClientRect().height + 16);
 }
 window.addEventListener("resize", fixPlayerListPos);
@@ -946,7 +947,7 @@ function logoMakeRoom(bool) {
 }
 
 function dismissNotice() {
-	misc.localStorage.dismissedId = elements.noticeDisplay.noticeId;
+	if (misc.storageEnabled) misc.localStorage.dismissedId = elements.noticeDisplay.noticeId;
 	elements.noticeDisplay.style.transform = "translateY(-100%)";
 	elements.noticeDisplay.style.pointerEvents = "none";
 	setTimeout(() => elements.noticeDisplay.style.display = "none", 750);
@@ -972,7 +973,8 @@ function showWorldUI(bool) {
 	if (elements.noticeDisplay) {
 		elements.noticeDisplay.style.transform = bool ? 'inherit' : `translateY(-${elements.topLeftDisplays.getBoundingClientRect().height}px)`;
 	}
-	elements.pBucketDisplay.textContent = `Place bucket: ${net.protocol.placeBucket.allowance.toFixed(1)} (${net.protocol.placeBucket.rate}/${net.protocol.placeBucket.time}s).`;
+	let pb = net.protocol?.placeBucket;
+	if (pb) elements.pBucketDisplay.textContent = `Place bucket: ${pb.allowance.toFixed(1)} (${pb.rate}/${pb.time}s).`;
 	// elements.paletteBg.classList[bool ? 'remove' : 'add']('hideui');
 }
 
@@ -1789,7 +1791,7 @@ If you don't accept their usage, disable cookies and reload the page.`, false, (
 });
 
 eventSys.on(e.net.maxCount, count => {
-	misc.world.maxCount = count;
+	if (misc.world) misc.world.maxCount = count;
 	updatePlayerCount();
 });
 
