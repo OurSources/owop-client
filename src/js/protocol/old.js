@@ -449,7 +449,7 @@ class OldProtocolImpl extends Protocol {
 	}
 
 	sendMessage(str) {
-		if (str.length && this.id !== null) {
+		if (this.isConnected() && str.length && this.id !== null) {
 			if (player.rank == RANK.ADMIN || this.chatBucket.canSpend(1)) {
 				this.ws.send(str + OldProtocol.misc.chatVerification);
 				return true;
@@ -479,7 +479,7 @@ class OldProtocolImpl extends Protocol {
 	}
 
 	setChunk(x, y, data) {
-		if (!(player.rank == RANK.ADMIN || (player.rank == RANK.MODERATOR && this.placeBucket.canSpend(1.25)))) {
+		if (!this.isConnected() || !(player.rank == RANK.ADMIN || (player.rank == RANK.MODERATOR && this.placeBucket.canSpend(1.25)))) {
 			return false;
 		}
 
@@ -497,7 +497,7 @@ class OldProtocolImpl extends Protocol {
 	}
 
 	clearChunk(x, y, rgb) {
-		if (player.rank == RANK.ADMIN || (player.rank == RANK.MODERATOR && this.placeBucket.canSpend(1))) {
+		if (this.isConnected() && (player.rank == RANK.ADMIN || (player.rank == RANK.MODERATOR && this.placeBucket.canSpend(1)))) {
 			var array = new ArrayBuffer(13);
 			var dv = new DataView(array);
 			dv.setInt32(0, x, true);
