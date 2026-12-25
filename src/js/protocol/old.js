@@ -151,6 +151,11 @@ class OldProtocolImpl extends Protocol {
 	closeHandler() {
 		super.closeHandler();
 		clearInterval(this.interval);
+		clearTimeout(this.clet);
+		for (var key in this.pendingEdits) {
+			clearTimeout(this.pendingEdits[key]);
+		}
+		this.pendingEdits = {};
 		eventSys.emit(e.net.sec.rank, RANK.NONE);
 		eventSys.removeListener(e.net.world.join, this.joinFunc);
 		this.leaveFunc();
