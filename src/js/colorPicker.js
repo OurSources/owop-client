@@ -15,6 +15,8 @@ export default class ColorPicker {
 	cHandle = null;
 	sHandle = null;
 	#internalOnChange = null;
+	#canvasListenerMap = new WeakMap();
+	#handleListenerMap = new WeakMap();
 	// defaults
 	options = {
 		startColor: {
@@ -149,11 +151,12 @@ export default class ColorPicker {
 		const sat = x / w;
 		const brightness = 1 - (y / h);
 
+		const l = brightness / 2 * (2 - sat);
 		return {
 			h: hue,
 			s: sat,
-			l: brightness / 2 * (2 - sat),
-			str: `hsl(${hue.toFixed(0)},${(sat * 100).toFixed(1)}%, ${(brightness * 50).toFixed(1)}%)`
+			l,
+			str: `hsl(${hue.toFixed(0)},${(sat * 100).toFixed(1)}%, ${(l * 100).toFixed(1)}%)`
 		};
 	}
 
@@ -186,8 +189,16 @@ export default class ColorPicker {
 			this.self.classList.add('picker-dragging');
 		}
 
-		if (toggle) which.addEventListener("mousedown", cClickListener);
-		else which.removeEventListener("mousedown", cClickListener);
+		if (toggle) {
+			this.#canvasListenerMap.set(which, cClickListener);
+			which.addEventListener("mousedown", cClickListener);
+		} else {
+			const prev = this.#canvasListenerMap.get(which);
+			if (prev) {
+				which.removeEventListener("mousedown", prev);
+				this.#canvasListenerMap.delete(which);
+			}
+		}
 	}
 
 	handleListeners = (which, toggle) => {
@@ -233,13 +244,18 @@ export default class ColorPicker {
 		}
 
 		if (toggle) {
+			this.#handleListenerMap.set(which, { handleDownFunc, handleMoveFunc, handleUpFunc });
 			which.addEventListener("mousedown", handleDownFunc);
 			document.addEventListener("mousemove", handleMoveFunc);
 			document.addEventListener("mouseup", handleUpFunc);
 		} else {
-			which.removeEventListener("mousedown", handleDownFunc);
-			document.removeEventListener("mousemove", handleMoveFunc);
-			document.removeEventListener("mouseup", handleUpFunc);
+			const prev = this.#handleListenerMap.get(which);
+			if (prev) {
+				which.removeEventListener("mousedown", prev.handleDownFunc);
+				document.removeEventListener("mousemove", prev.handleMoveFunc);
+				document.removeEventListener("mouseup", prev.handleUpFunc);
+				this.#handleListenerMap.delete(which);
+			}
 		}
 	}
 
@@ -261,8 +277,10 @@ export default class ColorPicker {
 						this.selfw.opt.immobile = !this.options.draggable;
 					}
 				}
-				this.#movefunc();
-				window.addEventListener('resize', this.#movefunc);
+				if(this.#movefunc){
+					this.#movefunc();
+					window.addEventListener('resize', this.#movefunc);
+				}
 			}
 			this.selfw.opt.immobile = !this.options.draggable;
 		});
