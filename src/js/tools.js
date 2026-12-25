@@ -686,6 +686,13 @@ eventSys.once(e.misc.toolsRendered, () => {
 			for (var painted = 0; painted < 3 && queue.length; painted++) {
 				var current = queue.pop();
 				var c = misc.world.getPixel(current[0], current[1]);
+				if (!c) {
+					continue;
+				}
+				var chunk = misc.world.getChunkAt(Math.floor(current[0] / protocol.chunkSize), Math.floor(current[1] / protocol.chunkSize));
+				if (chunk && chunk.locked && player.rank < RANK.MODERATOR) {
+					continue;
+				}
 				var pc = player.selectedColor;
 				if ((c[0] != pc[0] || c[1] != pc[1] || c[2] != pc[2]) && !misc.world.setPixel(current[0], current[1], player.selectedColor)) {
 					queue.push(current);
