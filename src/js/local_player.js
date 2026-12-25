@@ -96,9 +96,9 @@ export const player = {
 		selectTool(name);
 	},
 	/* TODO: Clear confusion between netid and tool id */
-	get toolId() { return net.currentServer.proto.tools.id[toolSelected.id]; },
+	get toolId() { return net.currentServer && toolSelected ? net.currentServer.proto.tools.id[toolSelected.id] : null; },
 	get tools() { return tools; },
-	get id() { return net.protocol.id; },
+	get id() { return net.protocol ? net.protocol.id : null; },
 	clearPalette(){
 		palette.length = 0;
 		updatePalette();
