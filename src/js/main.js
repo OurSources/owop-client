@@ -10,7 +10,7 @@ import { DiscordSDK } from '@discord/embedded-app-sdk';
 import { normalizeWheel } from './util/normalizeWheel.js';
 import anchorme from './util/anchorme.js';
 
-import { CHUNK_SIZE, EVENTS as e, RANK } from './conf.js';
+import { EVENTS as e, RANK } from './conf.js';
 import { Bucket } from './util/Bucket.js';
 import { updateBindDisplay } from './tools.js';
 import { escapeHTML, getTime, getCookie, setCookie, cookiesEnabled, storageEnabled, loadScript, eventOnce, initializeTooltips, KeyCode, KeyName, formatDuration, b64EncodeUnicode } from './util/misc.js';
