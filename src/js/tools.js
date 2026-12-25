@@ -204,7 +204,7 @@ eventSys.once(e.misc.toolsRendered, () => {
 				switch (mouse.buttons) {
 					case 1:
 					case 2:
-						if (!lastX || !lastY) {
+						if (lastX == null || lastY == null) {
 							lastX = mouse.tileX;
 							lastY = mouse.tileY;
 						}
@@ -229,7 +229,7 @@ eventSys.once(e.misc.toolsRendered, () => {
 				}
 				return usedButtons;
 			});
-			tool.setEvent('mouseup', mouse => {
+			tool.setEvent('mouseup deselect', mouse => {
 				lastX = null;
 				lastY = null;
 			});
