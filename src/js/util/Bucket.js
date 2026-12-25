@@ -13,11 +13,15 @@ export class Bucket {
 		if (this.infinite) {
 			return true;
 		}
-		
-		this.allowance += (Date.now() - this.lastCheck) / 1000 * (this.rate / this.time);
-		this.lastCheck = Date.now();
-		if (this.allowance > this.rate) {
+		if (this.time <= 0) {
 			this.allowance = this.rate;
+			this.lastCheck = Date.now();
+		} else {
+			this.allowance += (Date.now() - this.lastCheck) / 1000 * (this.rate / this.time);
+			this.lastCheck = Date.now();
+			if (this.allowance > this.rate) {
+				this.allowance = this.rate;
+			}
 		}
 		if (this.allowance < count) {
 			return false;
@@ -28,6 +32,11 @@ export class Bucket {
 
 	update(){
 		if(this.infinite) return this.allowance = Infinity;
+		if (this.time <= 0) {
+			this.allowance = this.rate;
+			this.lastCheck = Date.now();
+			return;
+		}
 		this.allowance +=(Date.now()-this.lastCheck)/1000*(this.rate/this.time);
 		this.lastCheck = Date.now();
 		if(this.allowance>this.rate) this.allowance=this.rate;

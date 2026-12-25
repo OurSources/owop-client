@@ -343,10 +343,11 @@ class OldProtocolImpl extends Protocol {
 			case oc.setPQuota:
 				let rate = dv.getUint16(1, true);
 				let per = dv.getUint16(3, true);
-				let oallownc = this.placeBucket.allowance;
+				let oallownc = this.placeBucket.infinite ? rate : this.placeBucket.allowance;
 				let pmult = dv.byteLength >= 6 ? dv.getUint8(5) / 10 : 1;
 				this.placeBucket = new Bucket(rate, per);
-				this.placeBucket.allowance = oallownc;
+				this.placeBucket.infinite = player.rank === RANK.ADMIN;
+				this.placeBucket.allowance = this.placeBucket.infinite ? Infinity : Math.min(oallownc, rate);
 				this.placeBucketMult = pmult;
 				eventSys.emit(e.net.donUntil, this.donUntilTs, this.placeBucketMult);
 				break;
