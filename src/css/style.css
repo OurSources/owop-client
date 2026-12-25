@@ -53,12 +53,12 @@ hr {
 #tooltip {
 	position: absolute;
 	z-index: 100;
-	border: 5px #7e635c solid;
+	border: 5px #A22C28 solid;
 	border-image: url(../img/small_border.png) 5 repeat;
 	border-image-outset: 1px;
 	/* background-color: #5c0c91; */
 	box-shadow: 0px 0px 5px #000;
-	background-color: #7e635c;
+	background-color: #A22C28;
 	color: #fff;
 	text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;
 	pointer-events: none;
@@ -187,8 +187,8 @@ button[tooltip] {
 	/* Frame */
 	position: absolute;
 	pointer-events: initial;
-	background-color: #aba389;
-	border: 11px #aba389 solid;
+	background-color: #ECD592;
+	border: 11px #ECD592 solid;
 	border-width: 11px;
 	border-image: url(../img/window_out.png) 11 repeat;
 	border-image-outset: 1px;
@@ -201,7 +201,7 @@ button[tooltip] {
 	pointer-events: none;
 	margin-top: -7px;
 	text-shadow: 1px 1px #4d313b;
-	color: #7e635c;
+	color: #A22C28;
 	margin-bottom: 3px;
 	min-width: 100%;
 	text-align: center;
@@ -233,14 +233,14 @@ button.windowCloseButton:active {
 	/* width: 0;  Older browsers fix */
 	height: 100%;
 	margin: 0 -5px -5px -5px;
-	background-color: #7e635c;
-	border: 5px #7e635c solid;
+	background-color: #A22C28;
+	border: 5px #A22C28 solid;
 	border-width: 5px;
 	border-image: url(../img/window_in.png) 5 repeat;
 }
 
 #windows>div>div input {
-	border: 6px #7e635c solid;
+	border: 6px #A22C28 solid;
 	border-image: url(../img/small_border.png) 6 repeat;
 	border-image-outset: 1px;
 }
@@ -254,9 +254,9 @@ button.windowCloseButton:active {
 }
 
 button {
-	border: 6px #aba389 outset;
+	border: 6px #ECD592 outset;
 	border-image: url(../img/button.png) 6 repeat;
-	background-color: #aba389;
+	background-color: #ECD592;
 	transition: filter 0.125s;
 }
 
@@ -411,18 +411,18 @@ button:focus {
 #pbucket-display,
 #rank-display,
 .generic-display {
-	border: 5px #aba389 solid;
+	border: 5px #ECD592 solid;
 	border-image: url(../img/small_border.png) 5 repeat;
 	border-image-outset: 1px;
-	background-color: #7e635c;
+	background-color: #A22C28;
 	box-shadow: 0px 0px 5px #000;
 }
 
 .generic-display:active {
-	border: 5px #aba389 solid;
+	border: 5px #ECD592 solid;
 	border-image: url(../img/small_border.png) 5 repeat;
 	border-image-outset: 1px;
-	background-color: #7e635c;
+	background-color: #A22C28;
 	box-shadow: 0px 0px 5px #000;
 	-webkit-filter: brightness(90%);
 	filter: brightness(90%);
@@ -654,8 +654,8 @@ button:focus {
 	width: 80%;
 	max-width: 800px;
 
-	background-color: #aba389;
-	border: 11px #aba389 solid;
+	background-color: #ECD592;
+	border: 11px #ECD592 solid;
 	border-width: 11px;
 	border-image: url(../img/window_out.png) 11 repeat;
 	border-image-outset: 1px;
@@ -672,7 +672,7 @@ button:focus {
 	pointer-events: none;
 	margin-top: -7px;
 	text-shadow: 1px 1px #4d313b;
-	color: #7e635c;
+	color: #A22C28;
 	margin-bottom: 3px;
 	min-width: 100%;
 	text-align: center;
@@ -686,8 +686,8 @@ button:focus {
 	/* width: 0;  Older browsers fix */
 	height: 100%;
 	margin: 0 -5px -5px -5px;
-	background-color: #7e635c;
-	border: 5px #7e635c solid;
+	background-color: #A22C28;
+	border: 5px #A22C28 solid;
 	border-width: 5px;
 	border-image: url(../img/window_in.png) 5 repeat;
 }
@@ -910,13 +910,13 @@ button:focus {
 }
 
 .color-picker-frame{
-	border: 5px #7e635c solid;
+	border: 5px #A22C28 solid;
 	border-image: url(../img/small_border.png) 5 repeat;
 	border-image-outset: 1px;
 	box-shadow: 0px 0px 5px #000;
 	padding:5px;
 	position:absolute;
-	background-color:#7e635c;
+	background-color:#A22C28;
 	display:flex;
 	align-items:stretch;
 }
