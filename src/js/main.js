@@ -1197,7 +1197,7 @@ export function getNewBind(tname, self) {
 
 		// prevent binding to hard-coded keybinds
 		if ([KeyCode.SHIFT, KeyCode.BACKTICK, KeyCode.TILDE, KeyCode.G, KeyCode.H, KeyCode.F1, KeyCode.F2, KeyCode.PLUS,
-		KeyCode.NUMPAD_ADD, KeyCode.SUBTRACT, KeyCode.NUMPAD_SUBTRACT, KeyCode.EQUALS, KeyCode.UNDERSCORE].includes(code)) {
+		KeyCode.NUMPAD_ADD, KeyCode.MINUS, KeyCode.NUMPAD_SUBTRACT, KeyCode.EQUALS, KeyCode.UNDERSCORE].includes(code)) {
 			const textElements = document.querySelectorAll('[class^="kb-"]');
 			for (const el of textElements) {
 				if (el.classList[0].includes(KeyName[code])) {
@@ -1271,7 +1271,7 @@ function loadDefaultBindings(name) {
 				"export": KeyCode.E,
 				"fill": KeyCode.F,
 				"line": KeyCode.L,
-				"protect": KeyCode.P,
+				"protect": KeyCode.THREE,
 				"area protect": KeyCode.A,
 				"paste": KeyCode.W,
 				"copy": KeyCode.Q
