@@ -259,7 +259,7 @@ function initDOMTooltips() {
 
 function tooltipHover(e) {
 	const tooltip = document.getElementById('tooltip');
-	const tooltipText = e.target.getAttribute('tooltip');
+	const tooltipText = e.currentTarget.getAttribute('tooltip');
 	if (tooltipText != lastTooltipText) {
 		tooltip.innerHTML = tooltipText;
 		lastTooltipText = tooltipText;
@@ -285,7 +285,8 @@ function tooltipHover(e) {
 }
 
 function tooltipLeave() {
-	tooltip.style.opacity = '0%';
+	const tooltip = document.getElementById('tooltip');
+	if (tooltip) tooltip.style.opacity = '0%';
 }
 
 // export function setTooltip(element, message) {
