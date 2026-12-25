@@ -53,8 +53,8 @@ const baseKeyPriority = {
 	53: 'FIVE', 54: 'SIX', 55: 'SEVEN', 56: 'EIGHT', 57: 'NINE',
 
 	// Other keys where we want the base version
-	192: 'BACKTICK', 173: 'MINUS', 61: 'EQUALS', 219: 'L_BRACKET',
-	221: 'R_BRACKET', 220: 'BACKSLASH', 186: 'SEMICOLON',
+	192: 'BACKTICK', 189: 'MINUS', 187: 'EQUALS', 219: 'L_BRACKET',
+	221: 'R_BRACKET', 220: 'BACKSLASH', 59: 'SEMICOLON',
 	222: 'QUOTE', 188: 'COMMA', 190: 'PERIOD', 191: 'SLASH'
 };
 
