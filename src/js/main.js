@@ -1091,24 +1091,25 @@ export function retryingConnect(serverGetter, worldName, token) {
 			showLoadScr(true, false);
 		});
 		if (misc.cookiesEnabled && misc.storageEnabled) {
+			const cookieAttrs = location.protocol === "https:" ? "; path=/; Secure" : "; path=/";
 			if (misc.localStorage.adminlogin) {
-				document.cookie = "adminpass=" + b64EncodeUnicode(misc.localStorage.adminlogin) + "; Secure";
+				document.cookie = "adminpass=" + b64EncodeUnicode(misc.localStorage.adminlogin) + cookieAttrs;
 			}
 			else {
-				document.cookie = "adminpass=; expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure";
+				document.cookie = "adminpass=; expires=Thu, 01 Jan 1970 00:00:00 GMT" + cookieAttrs;
 			}
 			if (misc.localStorage.modlogin) {
-				document.cookie = "modpass=" + b64EncodeUnicode(misc.localStorage.modlogin) + "; Secure";
+				document.cookie = "modpass=" + b64EncodeUnicode(misc.localStorage.modlogin) + cookieAttrs;
 			}
 			else {
-				document.cookie = "modpass=; expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure";
+				document.cookie = "modpass=; expires=Thu, 01 Jan 1970 00:00:00 GMT" + cookieAttrs;
 			}
 			let wname = worldName === "" ? options.defaultWorld : worldName;
 			if (misc.worldPasswords[wname]) {
-				document.cookie = "worldpass=" + b64EncodeUnicode(misc.worldPasswords[wname]) + "; Secure";
+				document.cookie = "worldpass=" + b64EncodeUnicode(misc.worldPasswords[wname]) + cookieAttrs;
 			}
 			else {
-				document.cookie = "worldpass=; expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure";
+				document.cookie = "worldpass=; expires=Thu, 01 Jan 1970 00:00:00 GMT" + cookieAttrs;
 			}
 		}
 		net.connect(currentServer, worldName, token);
