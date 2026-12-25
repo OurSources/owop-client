@@ -8,7 +8,7 @@ export const colorUtils = {
 	u32_888: (R, G, B) => colorUtils.u24_888(R, G, B) | 0xFF000000,
 	u16_565_to_888: color => {
 		const R = ((color & 0b11111) * 527 + 23) >> 6;
-		const G = ((color >> 5 & 0b11111) * 527 + 23) >> 6;
+		const G = ((color >> 5 & 0b111111) * 259 + 33) >> 6;
 		const B = ((color >> 11 & 0b11111) * 527 + 23) >> 6;
 		return B << 16 | G << 8 | R;
 	},
