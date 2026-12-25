@@ -3,7 +3,7 @@ import { colorUtils as color } from './util/color.js';
 import { EVENTS as e, protocol, RANK, options } from './conf.js';
 import { getTime } from './util/misc.js';
 import { eventSys, PublicAPI } from './global.js';
-import { camera, renderer, ghosts, Ghost } from './canvas_renderer.js';
+import { camera, renderer } from './canvas_renderer.js';
 import { player } from './local_player.js';
 import { misc } from './main.js';
 
