@@ -562,15 +562,15 @@ function receiveMessage(rawText) {
 		}
 	}
 
-	let msg = misc.lastMessage ? misc.lastMessage.text : '';
-	if (msg.endsWith('\n')) msg = msg.slice(0, -1);
-	//if (misc.lastMessage) console.log(misc.lastMessage.ignore);
-	if (msg === `${data.nick}: ${text}` && misc.lastMessage && !misc.lastMessage.ignore) misc.lastMessage.incCount();
+	let prefixText = message.firstChild ? message.firstChild.textContent : '';
+	let rawKey = `${sender}|${type}|${data.nick !== undefined ? data.nick : prefixText}|${text}`;
+	if (misc.lastMessage && !misc.lastMessage.ignore && misc.lastMessage.key === rawKey) misc.lastMessage.incCount();
 	else {
 		if(adminMessage) text = `${data.nick}: ${text}`;
 		var span = document.createElement("span");
 		if (!allowHTML) text = escapeHTML(text).replace(/\&#x2F;/g, '/');
 		misc.lastMessage = {
+			key: rawKey,
 			get text() { return `${data.nick}: ${text}`; },
 			incCount: () => {
 				var times = span.recvTimes || 1;
@@ -587,13 +587,13 @@ function receiveMessage(rawText) {
 				message.offsetHeight; /* Reflow */
 				message.style.animation = null;
 			},
-			ignore: type === "whisperReceived"
+			ignore: type === "whisperReceived" || type === "whisperSent"
 		};
 		let textByNls = text.split('\n');
 		let firstNl = textByNls.shift();
 		firstNl = firstNl.replace(/(?:&lt;|<)a:(.+?):([0-9]{8,32})(?:&gt;|>)/g, '<img class="emote" src="https://cdn.discordapp.com/emojis/$2.gif?v=1">'); // animated
 		firstNl = firstNl.replace(/(?:&lt;|<):(.+?):([0-9]{8,32})(?:&gt;|>)/g, '<img class="emote" src="https://cdn.discordapp.com/emojis/$2.png?v=1">'); // static
-		text = firstNl + '\n' + textByNls.join('\n');
+		text = textByNls.length ? firstNl + '\n' + textByNls.join('\n') : firstNl;
 		text = misc.chatPostFormatRecvModifier(text);
 		span.innerHTML = anchorme(text, {
 			attributes: [{
