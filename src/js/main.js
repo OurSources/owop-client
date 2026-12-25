@@ -1842,21 +1842,20 @@ eventSys.on(e.net.world.setId, id => {
 	let desiredRank = misc.localStorage.adminlogin ? RANK.ADMIN : misc.localStorage.modlogin ? RANK.MODERATOR : net.protocol.worldName in misc.worldPasswords ? RANK.USER : RANK.NONE;
 	if (desiredRank > RANK.NONE) {
 		var mightBeMod = false;
+		let retried = misc.autoLoginRetrying;
+		misc.autoLoginRetrying = false;
 		let onWrong = function () {
 			console.log("WRONG");
 			eventSys.removeListener(e.net.sec.rank, onCorrect);
-			// if (desiredRank == RANK.ADMIN) {
-			// 	delete misc.localStorage.adminlogin;
-			// } else if (desiredRank == RANK.MODERATOR) {
-			// 	delete misc.localStorage.modlogin;
-			// } else if (desiredRank == RANK.USER) {
-			// 	delete misc.worldPasswords[net.protocol.worldName];
-			// 	saveWorldPasswords();
-			// }
-			retryingConnect(() => net.currentServer, net.protocol.worldName)
+			if (retried) {
+				return;
+			}
+			misc.autoLoginRetrying = true;
+			retryingConnect(() => net.currentServer, net.protocol.worldName);
 		};
 		let onCorrect = function (newrank) {
 			if (newrank == desiredRank || (mightBeMod && newrank == RANK.MODERATOR)) {
+				misc.autoLoginRetrying = false;
 				setTimeout(() => {
 					/* Ugly fix for wrong password on worlds without one */
 					eventSys.removeListener(e.net.disconnected, onWrong);
