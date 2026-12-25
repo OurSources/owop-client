@@ -147,20 +147,32 @@ class ChunkCluster {
 	}
 
 	remove() {
+		if (this.removed) {
+			return;
+		}
 		this.removed = true;
 		if (this.shown) {
 			var visiblecl = rendererValues.visibleClusters;
 			visiblecl.splice(visiblecl.indexOf(this), 1);
 			this.shown = false;
 		}
+		if (this.toUpdate) {
+			var uClusters = rendererValues.updatedClusters;
+			var ui = uClusters.indexOf(this);
+			if (ui !== -1) {
+				uClusters.splice(ui, 1);
+			}
+			this.toUpdate = false;
+		}
 		this.canvas.width = 0;
 		this.u32data = this.data = null;
 		delete rendererValues.clusters[`${this.x},${this.y}`];
-		for (var i = 0; i < this.chunks.length; i++) {
-			this.chunks[i].view = null;
-			this.chunks[i].remove();
-		}
+		var chunks = this.chunks;
 		this.chunks = [];
+		for (var i = 0; i < chunks.length; i++) {
+			chunks[i].view = null;
+			chunks[i].remove();
+		}
 	}
 
 	addChunk(chunk) {
