@@ -914,7 +914,7 @@ eventSys.once(e.misc.toolsRendered, () => {
 					return true;
 				}
 				tool.extra.isSure = true;
-				setTimeout(() => {
+				timeout = setTimeout(() => {
 					tool.extra.isSure = false;
 					timeout = null;
 				}, 1000);
