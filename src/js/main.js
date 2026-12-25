@@ -763,7 +763,7 @@ function receiveDevMessage(text) {
 	} catch (e) { }
 	var message = document.createElement("li");
 	var span = document.createElement("span");
-	span.innerHTML = text;
+	span.innerHTML = escapeHTML(String(text));
 	message.appendChild(span);
 	elements.devChatMessages.appendChild(message);
 	elements.devChatMessages.scrollTop = elements.devChatMessages.scrollHeight;
@@ -1930,7 +1930,6 @@ eventSys.on(e.camera.zoom, camera => {
 window.addEventListener("error", e => {
 	showDevChat(true);
 	var errmsg = e && e.error ? (e.error.message || e.error.stack) : e.message || "Unknown error occurred";
-	errmsg = escapeHTML(errmsg);
 	errmsg = errmsg.split('\n');
 	for (var i = 0; i < errmsg.length; i++) {
 		/* Should be some kind of dissapearing notification instead */
