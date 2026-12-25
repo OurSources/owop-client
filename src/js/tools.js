@@ -555,6 +555,8 @@ eventSys.once(e.misc.toolsRendered, () => {
 	addTool(new Tool('Fill', cursors.fill, PLAYERFX.NONE, RANK.USER, tool => {
 		tool.extra.tickAmount = 9;
 		var queue = [];
+		var queueHead = 0;
+		var visited = new Set();
 		var fillingColor = null;
 		var defaultFx = PLAYERFX.RECT_SELECT_ALIGNED(1);
 		tool.setFxRenderer((fx, ctx, time) => {
@@ -565,7 +567,7 @@ eventSys.once(e.misc.toolsRendered, () => {
 				defaultFx(fx, ctx, time);
 			} else {
 				ctx.beginPath();
-				for (var i = 0; i < queue.length; i++) {
+				for (var i = queueHead; i < queue.length; i++) {
 					ctx.rect((queue[i][0] - camera.x) * z, (queue[i][1] - camera.y) * z, z, z);
 				}
 				ctx.stroke();
@@ -574,14 +576,19 @@ eventSys.once(e.misc.toolsRendered, () => {
 		function tick() {
 			const eq = (a, b) => a && b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 			const check = (x, y) => {
+				var key = `${x},${y}`;
+				if (visited.has(key)) {
+					return eq(misc.world.getPixel(x, y), fillingColor);
+				}
 				if (eq(misc.world.getPixel(x, y), fillingColor)) {
-					queue.unshift([x, y]);
+					visited.add(key);
+					queue.push([x, y]);
 					return true;
 				}
 				return false;
 			};
 
-			if (!queue.length || !fillingColor) {
+			if (queueHead >= queue.length || !fillingColor) {
 				return;
 			}
 
@@ -592,14 +599,18 @@ eventSys.once(e.misc.toolsRendered, () => {
 				tickAmount *= 3;
 			}
 
-			for (var painted = 0; painted < tickAmount && queue.length; painted++) {
-				var current = queue.pop();
+			for (var painted = 0; painted < tickAmount && queueHead < queue.length; painted++) {
+				var current = queue[queueHead++];
 				var x = current[0];
 				var y = current[1];
+				var chunk = misc.world.getChunkAt(Math.floor(x / protocol.chunkSize), Math.floor(y / protocol.chunkSize));
+				if (!chunk || (chunk.locked && player.rank < RANK.MODERATOR)) {
+					continue;
+				}
 				var thisClr = misc.world.getPixel(x, y);
 				if (eq(thisClr, fillingColor) && !eq(thisClr, selClr)) {
 					if (!misc.world.setPixel(x, y, selClr)) {
-						queue.push(current);
+						queueHead--;
 						break;
 					}
 
@@ -635,7 +646,9 @@ eventSys.once(e.misc.toolsRendered, () => {
 			if (!(mouse.buttons & 0b100)) {
 				fillingColor = misc.world.getPixel(mouse.tileX, mouse.tileY);
 				if (fillingColor) {
-					queue.push([mouse.tileX, mouse.tileY]);
+					queue = [[mouse.tileX, mouse.tileY]];
+					queueHead = 0;
+					visited = new Set([`${mouse.tileX},${mouse.tileY}`]);
 					tool.setEvent('tick', tick);
 				}
 			}
@@ -644,6 +657,8 @@ eventSys.once(e.misc.toolsRendered, () => {
 			if (!mouse || !(mouse.buttons & 0b1)) {
 				fillingColor = null;
 				queue = [];
+				queueHead = 0;
+				visited = new Set();
 				tool.setEvent('tick', null);
 			}
 		});
