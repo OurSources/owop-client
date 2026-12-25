@@ -5,7 +5,9 @@ var contextMenu = document.createElement("div");
 contextMenu.className = "context-menu";
 
 function removeMenu(event) {
-		document.body.removeChild(contextMenu);
+		if (contextMenu.parentNode) {
+			contextMenu.parentNode.removeChild(contextMenu);
+		}
 		document.removeEventListener("click", removeMenu);
 		shown = false;
 }
@@ -31,7 +33,12 @@ export function createContextMenu(x, y, buttons) {
 	} else {
 		contextMenu.style.top = y + "px";
 	}
-	contextMenu.style.left = x + "px";
+	var width = contextMenu.offsetWidth;
+	if (x + width > window.innerWidth - 20) {
+		contextMenu.style.left = Math.max(0, x - width) + "px";
+	} else {
+		contextMenu.style.left = x + "px";
+	}
 
 	document.addEventListener("click", removeMenu);
 }
