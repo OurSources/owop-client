@@ -437,7 +437,23 @@ function receiveMessage(rawText) {
 
 	let message = document.createElement('li');
 
-	let parsedJson = JSON.parse(rawText);
+	let parsedJson;
+	if (typeof rawText === 'string') {
+		try {
+			parsedJson = JSON.parse(rawText);
+		} catch (err) {
+			parsedJson = {
+				sender: 'server',
+				type: 'info',
+				data: {
+					message: rawText
+				}
+			};
+		}
+	} else {
+		parsedJson = rawText;
+	}
+	if (!parsedJson || typeof parsedJson !== 'object') return;
 	let sender = parsedJson.sender;
 	let type = parsedJson.type;
 	let data = parsedJson.data;
