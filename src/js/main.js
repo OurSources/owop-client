@@ -2329,8 +2329,16 @@ window.addEventListener("load", () => {
 
 	setInterval(() => {
 		let pb = net.protocol?.placeBucket;
-		pb?.update();
-		elements.pBucketDisplay.textContent = `Place bucket: ${pb?.allowance?.toFixed(1)} (${pb?.rate}/${pb?.time}s).`;
+		if (!pb) {
+			elements.pBucketDisplay.textContent = '';
+			return;
+		}
+		pb.update();
+		if (pb.infinite) {
+			elements.pBucketDisplay.textContent = 'Place bucket: Infinite.';
+		} else {
+			elements.pBucketDisplay.textContent = `Place bucket: ${pb.allowance.toFixed(1)} (${pb.rate}/${pb.time}s).`;
+		}
 	}, 100);
 });
 
