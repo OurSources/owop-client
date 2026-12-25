@@ -40,7 +40,7 @@ function reduce(canvas) { /* Removes unused space from the image */
 		nh--;
 	}
 	for(var x = 0, y, i = 0; x < idat.width; x++) {
-		for(y = nh; y--; i += u32dat[y * idat.width + x] >> 26);
+		for(y = yoff + nh; y-- > yoff; i += u32dat[y * idat.width + x] >> 26);
 		if(i) { break; }
 		xoff++;
 		nw--;
@@ -51,7 +51,7 @@ function reduce(canvas) { /* Removes unused space from the image */
 		nh--;
 	}
 	for(var x = idat.width, y, i = 0; x--;) {
-		for(y = nh; y--; i += u32dat[y * idat.width + x] >> 26);
+		for(y = yoff + nh; y-- > yoff; i += u32dat[y * idat.width + x] >> 26);
 		if(i) { break; }
 		nw--;
 	}
