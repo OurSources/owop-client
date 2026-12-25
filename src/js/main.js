@@ -1321,12 +1321,12 @@ function init() {
 		updateClientFx();
 	});
 
-	var chatHistory = [];
+	var chatHistory = [''];
 	var historyIndex = 0;
 	chatinput.addEventListener("keydown", event => {
 		event.stopPropagation();
 		var keyCode = event.which || event.keyCode;
-		if (historyIndex === 0 || keyCode == 13 && !event.shiftKey) {
+		if (historyIndex === 0) {
 			chatHistory[0] = chatinput.value;
 		}
 		switch (keyCode) {
@@ -1338,7 +1338,8 @@ function init() {
 					event.preventDefault();
 					var text = chatinput.value;
 					historyIndex = 0;
-					chatHistory.unshift(text);
+					chatHistory[0] = text;
+					chatHistory.unshift('');
 					if (misc.storageEnabled) {
 						if (text.startsWith("/adminlogin ") || text.startsWith("/modlogin ") || text.startsWith("/pass "))
 							misc.attemptedPassword = text.split(' ').slice(1).join(' ');
