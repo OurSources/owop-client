@@ -109,6 +109,7 @@ export class World {
 		const updatePlayerFunc = p => this.playersMoved(p);
 		const destroyPlayerFunc = p => this.playersLeft(p);
 		const leaveWFunc = () => {
+			clearTimeout(this.pathUpdaterTimeout);
 			this.pathFx.delete();
 			this.unloadAllChunks();
 			this.playersLeft(Object.keys(this.players));
@@ -135,32 +136,16 @@ export class World {
 	makeLockedChunksPath() {
 		const d = Chunk.dir;
 		var mainPath = new Path2D();
+		var edges = new Map();
 
-		var vpoints = {};
-		var hpoints = {};
-
-		const addPoint = (fx, fy, tx, ty, points) => {
-			const fkey = `${fx},${fy}`;
-			const tkey = `${tx},${ty}`;
-			if (tkey in points && fkey in points) {
-				points[points[fkey]] = points[tkey];
-				points[points[tkey]] = points[fkey];
-				delete points[tkey];
-				delete points[fkey];
-			} else if (tkey in points) {
-				var newTo = points[tkey];
-				points[newTo] = fkey;
-				delete points[tkey];
-				points[fkey] = newTo;
-			} else if (fkey in points) {
-				var newFrom = points[fkey];
-				points[newFrom] = tkey;
-				delete points[fkey];
-				points[tkey] = newFrom;
-			} else {
-				points[fkey] = tkey;
-				points[tkey] = fkey;
+		const addEdge = (fx, fy, tx, ty) => {
+			const key = `${fx},${fy}`;
+			var list = edges.get(key);
+			if (!list) {
+				list = [];
+				edges.set(key, list);
 			}
+			list.push([tx, ty]);
 		};
 
 		for (var k in this.protectedChunks) {
@@ -171,40 +156,66 @@ export class World {
 			}
 
 			if (!(ln & d.UP)) {
-				addPoint(chunk.x + 1, chunk.y, chunk.x, chunk.y, hpoints);
-			}
-			if (!(ln & d.DOWN)) {
-				addPoint(chunk.x, chunk.y + 1, chunk.x + 1, chunk.y + 1, hpoints);
-			}
-
-			if (!(ln & d.LEFT)) {
-				addPoint(chunk.x, chunk.y + 1, chunk.x, chunk.y, vpoints);
+				addEdge(chunk.x, chunk.y, chunk.x + 1, chunk.y);
 			}
 			if (!(ln & d.RIGHT)) {
-				addPoint(chunk.x + 1, chunk.y + 1, chunk.x + 1, chunk.y, vpoints);
+				addEdge(chunk.x + 1, chunk.y, chunk.x + 1, chunk.y + 1);
+			}
+			if (!(ln & d.DOWN)) {
+				addEdge(chunk.x + 1, chunk.y + 1, chunk.x, chunk.y + 1);
+			}
+			if (!(ln & d.LEFT)) {
+				addEdge(chunk.x, chunk.y + 1, chunk.x, chunk.y);
 			}
 		}
 
 		var polys = 0;
-		var pointobjs = [vpoints, hpoints];
-		for (var p in vpoints) {
-			var a = p.split(',');
-			mainPath.moveTo(a[0] * 16, a[1] * 16);
-
-			delete vpoints[vpoints[p]];
-			delete vpoints[p];
-			p = hpoints[p];
-			for (var i = 0; p && (a = p.split(',')); i++) {
-				var prev = pointobjs[(i + 1) & 1];
-				var next = pointobjs[i & 1];
-				mainPath.lineTo(a[0] * 16, a[1] * 16);
-
-				delete prev[prev[p]];
-				delete prev[p];
-				p = next[p];
+		for (const [startKey, startList] of edges) {
+			while (startList.length > 0) {
+				var parts = startKey.split(',');
+				var sx = +parts[0];
+				var sy = +parts[1];
+				var next = startList.pop();
+				var cx = next[0];
+				var cy = next[1];
+				var dx = cx - sx;
+				var dy = cy - sy;
+				mainPath.moveTo(sx * 16, sy * 16);
+				while (cx !== sx || cy !== sy) {
+					var list = edges.get(`${cx},${cy}`);
+					if (!list || list.length === 0) {
+						break;
+					}
+					var pickIdx = 0;
+					if (list.length > 1) {
+						var rx = -dy;
+						var ry = dx;
+						for (var j = 0; j < list.length; j++) {
+							var ndx = list[j][0] - cx;
+							var ndy = list[j][1] - cy;
+							if (ndx === rx && ndy === ry) {
+								pickIdx = j;
+								break;
+							}
+							if (ndx === dx && ndy === dy) {
+								pickIdx = j;
+							}
+						}
+					}
+					var picked = list.splice(pickIdx, 1)[0];
+					var ndx = picked[0] - cx;
+					var ndy = picked[1] - cy;
+					if (ndx !== dx || ndy !== dy) {
+						mainPath.lineTo(cx * 16, cy * 16);
+					}
+					dx = ndx;
+					dy = ndy;
+					cx = picked[0];
+					cy = picked[1];
+				}
+				mainPath.closePath();
+				++polys;
 			}
-			mainPath.closePath();
-			++polys;
 		}
 
 		return polys === 0 ? null : mainPath;
