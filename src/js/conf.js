@@ -106,13 +106,14 @@ function getServerUrl(){
 	if(location.href.includes("discordsays.com")){
 		return "wss://1366130123597942795.discordsays.com/.proxy/ws?chat=v2";
 	}
-	let url = location.href.replace("http", "ws");
-	if(url.includes("localhost")){
-		url = url.replace(/:(\d+)/, ":13374");
+	let url = new URL(location.href);
+	url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+	if(url.hostname === "localhost"){
+		url.port = "13374";
 	}
-	if(!url.includes("?chat=")) url+="?chat=v2";
-	console.log(url);
-	return url;
+	if(!url.searchParams.has("chat")) url.searchParams.set("chat", "v2");
+	console.log(url.toString());
+	return url.toString();
 }
 
 export const options = propertyDefaults(userOptions, {
