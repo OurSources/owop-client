@@ -157,4 +157,6 @@ eventSys.on(EVENTS.net.connecting, server => {
 	protocol = server.proto;
 });
 
-PublicAPI.protocol = protocol;
+Object.defineProperty(PublicAPI, 'protocol', {
+	get() { return protocol; }
+});
