@@ -66,7 +66,7 @@ let cachedHtmlRgb = [null, ""];
 export const player = {
 	get paletteIndex() { return paletteIndex; },
 	set paletteIndex(i) {
-		paletteIndex = absMod(i, palette.length);
+		paletteIndex = palette.length ? absMod(i, palette.length) : 0;
 		updatePalette();
 	},
 	get htmlRgb() {

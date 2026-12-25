@@ -2181,7 +2181,7 @@ window.addEventListener("load", () => {
 			}
 
 			loadbtn.addEventListener('click', () => {
-				if (!selectedPalette) return;
+				if (!selectedPalette || !misc.palettes[selectedPalette] || !misc.palettes[selectedPalette].length) return;
 				player.clearPalette();
 				player.palette = misc.palettes[selectedPalette];
 				player.paletteIndex = 0;
