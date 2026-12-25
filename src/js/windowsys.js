@@ -140,7 +140,7 @@ OWOPDropDown.prototype.getWindow = function() {
  */
 export function GUIWindow(title, options, initfunc) {
 	options = options || {};
-	this.wm = WorldOfPixels.windowsys;
+	this.wm = WorldOfPixels.windowSys;
 	this.opt = options;
 	this.title = title;
 	this.frame = document.createElement("div");
@@ -310,8 +310,12 @@ export function addWindow(window) {
 	if(!windowSys.windows[realWindow.title]) {
 		elements.windows.appendChild(realWindow.frame);
 		windowSys.windows[realWindow.title] = realWindow;
+		eventSys.emit(e.misc.windowAdded, window);
+	} else {
+		window.removeEventListener("mousemove", realWindow.mmovefunc);
+		window.removeEventListener("mouseup", realWindow.mupfunc);
+		realWindow.frame.removeEventListener("mousedown", realWindow.mdownfunc);
 	}
-	eventSys.emit(e.misc.windowAdded, window);
 	return window;
 }
 
