@@ -1,7 +1,7 @@
 'use strict';
 import { Protocol } from './Protocol.js';
 import { EVENTS as e, RANK, options } from './../conf.js';
-import { eventSys, PublicAPI } from './../global.js';
+import { eventSys, PublicAPI, AnnoyingAPI as aa } from './../global.js';
 import { Chunk } from './../World.js';
 import { Bucket } from './../util/Bucket.js';
 import { decompress } from './../util/misc.js';
@@ -124,6 +124,7 @@ class OldProtocolImpl extends Protocol {
 
 		this.interval = null;
 		this.clet = null;
+		this.captchaTokenListener = null;
 
 		this.joinFunc = () => {
 			this.placeBucket.lastCheck = Date.now();
@@ -318,25 +319,35 @@ class OldProtocolImpl extends Protocol {
 						// the reconnect screen afterwards, making the user redo it
 						if(this.captcha) {
 							let message = OldProtocol.misc.tokenVerification + this.captcha;
+							this.captcha = null;
 							this.ws.send(message);
 						} else {
-							loadAndRequestCaptcha();
-							eventSys.once(e.misc.captchaToken, token => {
+							if (this.captchaTokenListener) {
+								eventSys.removeListener(e.misc.captchaToken, this.captchaTokenListener);
+							}
+							this.captchaTokenListener = token => {
+								this.captchaTokenListener = null;
 								let message = OldProtocol.misc.tokenVerification + token;
-								if(this.ws.readyState != WebSocket.OPEN) {
-									setTimeout(function() {
+								if(this.ws.readyState != aa.ws.OPEN) {
+									setTimeout(() => {
 										retryingConnect(() => options.serverAddress[0], this.worldName, token);
 									}, 125);
 								} else {
 									this.ws.send(message);
 								}
-							});
+							};
+							loadAndRequestCaptcha();
+							eventSys.once(e.misc.captchaToken, this.captchaTokenListener);
 						}
 						break;
 
 					case captchaState.CA_OK:
-					   this.worldName = this.joinWorld(this.worldName);
-					   break;
+						if (this.captchaTokenListener) {
+							eventSys.removeListener(e.misc.captchaToken, this.captchaTokenListener);
+							this.captchaTokenListener = null;
+						}
+						this.worldName = this.joinWorld(this.worldName);
+						break;
 				}
 				break;
 
