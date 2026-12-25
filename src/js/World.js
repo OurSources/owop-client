@@ -338,11 +338,11 @@ export class World {
 		var changeTime = null;
 		for (var i = this.undoHistory.length; --i >= 0;) {
 			var undo = this.undoHistory[i];
-			if (!changeTime) {
-				changeTime = undo[5];
-			}
 			var px = this.getPixel(undo[3], undo[4]);
 			if (px) {
+				if (changeTime === null) {
+					changeTime = undo[5];
+				}
 				var shouldContinue = !bulkUndo || changeTime - undo[5] < 500;
 				var unchanged = eq(px, undo);
 				if (!shouldContinue) {
@@ -353,6 +353,8 @@ export class World {
 					if (!bulkUndo) {
 						break;
 					}
+				} else {
+					break;
 				}
 			}
 		}
