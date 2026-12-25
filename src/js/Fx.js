@@ -121,7 +121,7 @@ eventSys.on(e.net.chunk.set, (chunkX, chunkY, data) => {
 	var wX = chunkX * protocol.chunkSize;
 	var wY = chunkY * protocol.chunkSize;
 	if (camera.isVisible(wX, wY, protocol.chunkSize, protocol.chunkSize)) {
-		new Fx(WORLDFX.RECT_FADE_ALIGNED(16, chunkX, chunkY));
+		new Fx(WORLDFX.RECT_FADE_ALIGNED(16, chunkX, chunkY, getTime(true)));
 		renderer.render(renderer.rendertype.FX);
 	}
 });
@@ -130,7 +130,7 @@ eventSys.on(e.net.chunk.lock, (chunkX, chunkY, state, local) => {
 	var wX = chunkX * protocol.chunkSize;
 	var wY = chunkY * protocol.chunkSize;
 	if (!local && camera.isVisible(wX, wY, protocol.chunkSize, protocol.chunkSize)) {
-		new Fx(WORLDFX.RECT_FADE_ALIGNED(16, chunkX, chunkY), {
+		new Fx(WORLDFX.RECT_FADE_ALIGNED(16, chunkX, chunkY, getTime(true)), {
 			htmlRgb: state ? "#00FF00" : "#FF0000"
 		});
 		renderer.render(renderer.rendertype.FX);
