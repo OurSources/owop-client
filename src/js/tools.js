@@ -1251,9 +1251,9 @@ eventSys.once(e.misc.toolsRendered, () => {
 						return null;
 					}
 				}
-				var r = (1 - alpha / 255) * oldPixel[0] + (alpha / 255) * (img       & 0xFF);
-				var g = (1 - alpha / 255) * oldPixel[1] + (alpha / 255) * (img >> 8  & 0xFF);
-				var b = (1 - alpha / 255) * oldPixel[2] + (alpha / 255) * (img >> 16 & 0xFF);
+				var r = Math.round((1 - alpha / 255) * oldPixel[0] + (alpha / 255) * (img       & 0xFF));
+				var g = Math.round((1 - alpha / 255) * oldPixel[1] + (alpha / 255) * (img >> 8  & 0xFF));
+				var b = Math.round((1 - alpha / 255) * oldPixel[2] + (alpha / 255) * (img >> 16 & 0xFF));
 				var rgb = b << 16 | g << 8 | r;
 				return (r == oldPixel[0] && g == oldPixel[1] && b == oldPixel[2]) ? rgb : 0xFF000000 | rgb;
 			};
