@@ -533,6 +533,9 @@ eventSys.once(e.misc.toolsRendered, () => {
 								win.container.classList.add('centeredChilds')
 								var image = win.addObj(img);
 								setTooltip(img, "Right click to copy/save!");
+								win.onclose = function() {
+									URL.revokeObjectURL(url);
+								};
 								/*var okButton = win.addObj(mkHTML("button", {
 									innerHTML: "OK",
 									style: "display: block; width: 80px; height: 30px; margin: auto;",
