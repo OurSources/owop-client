@@ -525,19 +525,19 @@ function receiveMessage(rawText) {
 			}
 		}
 		if (type === 'whisperSent') {
-			if (PublicAPI.muted.includes(data.senderID)) return;
 			let nick = document.createElement("span");
 			nick.className = 'whisper';
 			nick.innerHTML = escapeHTML(`-> You tell ${data.targetID}: `);
-			addContext(nick, data.nick, data.senderID);
 			message.appendChild(nick);
 		}
 	}
 	else if (sender === 'player') {
 		if (type === 'whisperReceived') {
+			if (PublicAPI.muted.includes(data.senderID)) return;
 			let nick = document.createElement("span");
 			nick.className = 'whisper';
 			nick.innerHTML = escapeHTML(`-> ${data.senderID} tells you: `);
+			addContext(nick, data.senderID, data.senderID);
 			message.appendChild(nick);
 		}
 		if (type === 'message') {
@@ -557,6 +557,7 @@ function receiveMessage(rawText) {
 				message.style.display = 'block';
 				if (!allowHTML) nick.innerHTML = escapeHTML(`${data.nick}: `);
 				else nick.innerHTML = `${data.nick}: `;
+				if (data.rank < RANK.MODERATOR) addContext(nick, data.nick, data.senderID);
 				message.appendChild(nick);
 			}
 		}
