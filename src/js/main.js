@@ -1486,15 +1486,19 @@ function init() {
 						var tmp = clr.split(',');
 						var nrgb = null;
 						if (tmp.length == 3) {
-							nrgb = tmp;
+							nrgb = [];
 							for (var i = 0; i < tmp.length; i++) {
-								tmp[i] = +tmp[i];
-								if (!(tmp[i] >= 0 && tmp[i] < 256)) {
+								if (!/^\d{1,3}$/.test(tmp[i])) {
 									return null;
 								}
+								var val = +tmp[i];
+								if (!(val >= 0 && val < 256)) {
+									return null;
+								}
+								nrgb.push(val);
 							}
-						} else if (clr[0] == '#' && clr.length == 7) {
-							var colr = parseInt(clr.replace('#', '0x'));
+						} else if (/^#[0-9a-f]{6}$/i.test(clr)) {
+							var colr = parseInt(clr.slice(1), 16);
 							/* The parsed HTML color doesn't have red as the first byte, so invert it. */
 							nrgb = [colr >> 16 & 0xFF, colr >> 8 & 0xFF, colr & 0xFF];
 						}
