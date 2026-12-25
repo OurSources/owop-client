@@ -12,7 +12,7 @@ export class Player {
         this._y = new Lerp(y, y, 65);
 
         this.tool = tools[tool] || tools['cursor'];
-        this.fx = new Fx(tool ? tool.fxType : PLAYERFX.NONE, { player: this });
+        this.fx = new Fx(this.tool ? this.tool.fxRenderer : PLAYERFX.NONE, { player: this });
         this.fx.setVisible(misc.world.validMousePos(
             Math.floor(this.endX / 16), Math.floor(this.endY / 16)));
 
