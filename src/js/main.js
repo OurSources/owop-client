@@ -2343,48 +2343,48 @@ function savePalettes() {
 };
 
 async function initSdk() {
-	statusMsg(true, "Awaiting authorization...");
-	await sdk.ready();
-
-	const { code } = await sdk.commands.authorize({
-		client_id: id,
-		response_type: "code",
-		state: "",
-		prompt: "none",
-		scope: [
-			"identify",
-			"guilds",
-			"applications.commands",
-			"rpc.activities.write",
-		],
-	});
-
-	statusMsg(true, "Getting token...");
-
-	// needs to be set up so that https://ourworldofpixels.com/oauth handles this properly
-	const response = await fetch(`https://${id}.discordsays.com/.proxy/oauth`, {
-		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({
-			code
-		}),
-	});
-
-	console.log(response);
-
-	const { access_token } = await response.json();
-
-	statusMsg(true, "Authenticating...");
-
 	try {
+		statusMsg(true, "Awaiting authorization...");
+		await sdk.ready();
+
+		const { code } = await sdk.commands.authorize({
+			client_id: id,
+			response_type: "code",
+			state: "",
+			prompt: "none",
+			scope: [
+				"identify",
+				"guilds",
+				"applications.commands",
+				"rpc.activities.write",
+			],
+		});
+
+		statusMsg(true, "Getting token...");
+
+		// needs to be set up so that https://ourworldofpixels.com/oauth handles this properly
+		const response = await fetch(`https://${id}.discordsays.com/.proxy/oauth`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({
+				code
+			}),
+		});
+
+		console.log(response);
+
+		const { access_token } = await response.json();
+
+		statusMsg(true, "Authenticating...");
 		auth = await sdk.commands.authenticate({ access_token });
 		statusMsg(false, "Finished!");
-	} catch (e) {
-		console.error("auth failed: ", JSON.stringify(e));
+	} catch (err) {
+		console.error("auth failed: ", JSON.stringify(err));
+	} finally {
+		eventSys.emit(e.loaded);
 	}
-	eventSys.emit(e.loaded);
 }
 
 /* Public API definitions */
