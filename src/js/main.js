@@ -2190,6 +2190,7 @@ window.addEventListener("load", () => {
 
 			deletebtn.addEventListener('click', () => {
 				if (!selectedPalette) return;
+				const paletteToDelete = selectedPalette;
 				windowSys.addWindow(new GUIWindow('delete palette', { centered: true, closeable: false }, (w) => {
 					w.container.classList.add('whitetext');
 					w.container.style.textAlign = 'center';
@@ -2198,10 +2199,12 @@ window.addEventListener("load", () => {
 					const yes = document.createElement('button');
 					const no = document.createElement('button');
 					yes.addEventListener('click', () => {
-						delete misc.palettes[selectedPalette];
+						delete misc.palettes[paletteToDelete];
 						savePalettes();
-						selectedPalette = null;
-						updateSelection();
+						if (selectedPalette === paletteToDelete) {
+							selectedPalette = null;
+							updateSelection();
+						}
 						w.close();
 						t.regen();
 					});
