@@ -265,6 +265,7 @@ function printBanList(data) {
 					}
 					unbanBtn.disabled = true;
 					if (!net.protocol.sendMessage('/wbanlist ' + data.kind + ' ' + (curStartKey||''))) {
+						unbanBtn.disabled = false;
 						return;
 					}
 					unbanBtn.classList.add("bl-load");
