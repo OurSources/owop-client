@@ -1407,6 +1407,7 @@ function init() {
 		}
 	});
 
+	var prevTool = null;
 	window.addEventListener("keydown", event => {
 		var keyCode = event.which || event.keyCode;
 		if (document.activeElement.tagName !== "INPUT" && misc.world !== null) {
@@ -1418,11 +1419,13 @@ function init() {
 				}
 			}
 
-			for (let tname in misc.keybinds) {
-				if (misc.keybinds[tname] == event.keyCode) {
-					player.tool = tname;
+			if (!event.ctrlKey && !event.altKey && !event.metaKey) {
+				for (let tname in misc.keybinds) {
+					if (misc.keybinds[tname] == event.keyCode) {
+						player.tool = tname;
+					}
 				}
-			};
+			}
 
 			switch (keyCode) {
 				/*case KeyCode.Q:
@@ -1471,6 +1474,9 @@ function init() {
 					break;*/
 
 				case KeyCode.SHIFT:
+					if (!prevTool && player.tool && player.tool.id !== "move") {
+						prevTool = player.tool.id;
+					}
 					player.tool = "move";
 					break; //added back here because of the weird little temp move thing
 
@@ -1568,7 +1574,10 @@ function init() {
 			if (keyCode == KeyCode.ENTER) {
 				elements.chatInput.focus();
 			} else if (keyCode == KeyCode.SHIFT) {
-				player.tool = "cursor";
+				if (prevTool) {
+					player.tool = prevTool;
+					prevTool = null;
+				}
 			}
 		}
 	});
