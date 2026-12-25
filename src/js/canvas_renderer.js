@@ -269,23 +269,19 @@ function render(type) {
 		var cwidth = document.body.clientWidth || window.innerWidth;
 		var cheight = document.body.clientHeight || window.innerHeight;
 		var background = rendererValues.worldBackground;
-		var allChunksLoaded = misc.world.allChunksLoaded();
-
 		var bggx = -(camx * zoom) % (16 * zoom);
 		var bggy = -(camy * zoom) % (16 * zoom);
 
-		if (!allChunksLoaded) {
-			if (rendererValues.unloadedPattern == null) {
-				ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-			} else {
-				let scale = window.devicePixelRatio || 1;
-				ctx.scale(1 / scale, 1 / scale);
-				ctx.translate(bggx, bggy);
-				ctx.fillStyle = rendererValues.unloadedPattern;
-				ctx.fillRect(-bggx, -bggy, ctx.canvas.width, ctx.canvas.height);
-				ctx.translate(-bggx, -bggy);
-				ctx.scale(scale, scale);
-			}
+		if (rendererValues.unloadedPattern == null) {
+			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+		} else {
+			let scale = window.devicePixelRatio || 1;
+			ctx.scale(1 / scale, 1 / scale);
+			ctx.translate(bggx, bggy);
+			ctx.fillStyle = rendererValues.unloadedPattern;
+			ctx.fillRect(-bggx, -bggy, ctx.canvas.width, ctx.canvas.height);
+			ctx.translate(-bggx, -bggy);
+			ctx.scale(scale, scale);
 		}
 
 		ctx.lineWidth = 2.5 / 16 * zoom;
